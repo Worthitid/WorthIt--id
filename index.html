@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorthIt! – Kenali Nilainya. Pilih dengan Bijak.</title>
+  <meta name="description" content="Bandingkan harga, analisis promo, dan temukan produk yang memberi nilai terbaik untuk uang Anda. / Compare prices, analyze promotions, and find the best value.">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2.2">
+</head>
+<body>
+  <a class="skip-link" href="#budgetInput" data-i18n="skip">Lewati ke kolom anggaran</a>
+
+  <!-- SHARED HEADER: branding, navigation, language switcher (visible on every page) -->
+  <header class="nav">
+    <div class="container nav__inner">
+      <a href="#/" class="brand">
+        <span class="logo"><img src="assets/images/worthit-logo.svg" alt="WorthIt! Logo" width="800" height="400" decoding="async"></span>
+      </a>
+      <div class="nav__right">
+        <nav class="nav__links" id="navLinks" data-i18n-aria="nav.main" aria-label="Navigasi utama">
+          <a href="#/" data-route="" data-i18n="nav.dashboard">Dasbor</a>
+          <a href="#/analyses" data-route="analyses" data-i18n="nav.analyses">Analisis</a>
+          <a href="#/how" data-route="how" data-i18n="nav.how">Cara Kerja</a>
+          <a href="#/about" data-route="about" data-i18n="nav.about">Tentang</a>
+        </nav>
+        <div class="lang" role="group" data-i18n-aria="lang.label" aria-label="Bahasa">
+          <button type="button" data-lang="id" aria-pressed="true" title="Bahasa Indonesia">ID</button>
+          <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+        <button class="nav__toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" data-i18n-aria="nav.menu" aria-label="Buka menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- DASHBOARD: hero -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow" data-i18n="hero.eyebrow">Perbandingan harga & efisiensi belanja</p>
+          <h1 data-i18n="brand.tag">Kenali Nilainya. Pilih dengan Bijak.</h1>
+          <p class="lead" data-i18n="hero.lead">Bandingkan harga, analisis promo, dan temukan produk yang memberi nilai terbaik untuk uang Anda.</p>
+          <a class="btn btn--accent btn--lg" href="#/analyses" data-i18n="hero.cta">Mulai Membandingkan</a>
+        </div>
+        <div class="hero__card" aria-hidden="true">
+          <p class="hero__card-title" data-i18n="hero.card.title">Mana yang lebih hemat?</p>
+          <div class="hero__row"><span data-i18n="hero.card.a">Merek A · 250 g</span><strong>Rp15.000</strong></div>
+          <div class="hero__row"><span data-i18n="hero.card.b">Merek B · 400 g</span><strong>Rp20.000</strong></div>
+          <div class="hero__result"><span class="pill pill--best" data-i18n="hero.card.best">★ Nilai terbaik</span>
+            <p data-i18n-html="hero.card.note">Merek B hanya <b>Rp50</b> per gram vs <b>Rp60</b>.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYSIS PAGE HEADER (shown only on analysis pages) -->
+    <section class="page-head" id="analysisHead" hidden>
+      <div class="container">
+        <a class="back-link" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span data-i18n="back">Kembali ke Dasbor</span></a>
+        <h1 class="page-title" id="pageTitle" tabindex="-1"></h1>
+        <p class="lead lead--sm" id="pageDesc"></p>
+        <nav class="analysis-switch" id="analysisSwitch" aria-label="Analisis"></nav>
+      </div>
+    </section>
+
+    <!-- SHARED BUDGET: one component, available on the dashboard and on every analysis page -->
+    <section class="section" id="budget">
+      <div class="container">
+        <div class="card budget-card">
+          <div class="budget-card__head">
+            <span class="step-badge">1</span>
+            <div>
+              <h2 data-i18n="budget.title">Atur anggaran belanja Anda</h2>
+              <p class="muted" data-i18n="budget.desc">Anggaran berlaku untuk semua analisis dan menentukan opsi mana yang terjangkau.</p>
+            </div>
+          </div>
+          <form id="budgetForm" class="budget-form" novalidate onsubmit="return false">
+            <div class="field" data-field="budget">
+              <label for="budgetInput" data-i18n="budget.label">Anggaran Tersedia</label>
+              <div class="input-wrap"><span class="prefix">Rp</span>
+                <input id="budgetInput" name="budget" class="money" inputmode="numeric" autocomplete="off" placeholder="100.000" aria-describedby="budgetHelp budgetError">
+              </div>
+              <p class="help" id="budgetHelp" data-i18n="budget.help">Masukkan jumlah dalam Rupiah yang bisa Anda belanjakan, misalnya 100.000.</p>
+              <p class="error" id="budgetError" role="alert" hidden></p>
+            </div>
+            <button class="btn btn--primary" type="submit" id="budgetSet" data-i18n="budget.set">Atur anggaran</button>
+          </form>
+          <p class="budget-state" id="budgetState" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DASHBOARD: analysis cards, how it works, about -->
+    <div id="dashBody">
+      <section class="section section--tight" id="analyses">
+        <div class="container">
+          <div class="section__head">
+            <span class="step-badge">2</span>
+            <div>
+              <h2 data-i18n="dash.title">Pilih jenis analisis</h2>
+              <p class="muted" data-i18n="dash.sub">Setiap analisis punya halaman sendiri dengan formulir yang sesuai.</p>
+            </div>
+          </div>
+          <div class="dash-grid" id="dashCards"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="how">
+        <div class="container">
+          <h2 class="center" data-i18n="how.title">Cara Kerja</h2>
+          <div class="how-grid">
+            <div class="card how"><span class="how__n">1</span><h3 data-i18n="how.1.t">Atur anggaran belanja Anda</h3><p class="muted" data-i18n="how.1.d">Beri tahu WorthIt! berapa yang bisa Anda belanjakan. Setiap hasil diperiksa terhadap jumlah ini.</p></div>
+            <div class="card how"><span class="how__n">2</span><h3 data-i18n="how.2.t">Masukkan informasi produk dan pilih jenis promo</h3><p class="muted" data-i18n="how.2.d">Pilih diskon, beli banyak, bundel, perbandingan merek, atau pembelian grosir, lalu isi harganya.</p></div>
+            <div class="card how"><span class="how__n">3</span><h3 data-i18n="how.3.t">Analisis hasil dan pilih opsi paling hemat</h3><p class="muted" data-i18n="how.3.d">Lihat penghematan, harga per satuan, dan apa yang masuk anggaran Anda, lengkap dengan perhitungannya.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container">
+          <h2 class="center" data-i18n="about.title">Tentang WorthIt!</h2>
+          <div class="about-grid">
+            <div class="card"><h3 data-i18n="about.purpose.t">Tujuan</h3><p class="muted" data-i18n="about.purpose.d">Pembeli sering sulit menentukan produk mana yang benar-benar lebih murah ketika harga, ukuran, diskon, dan promo berbeda-beda. WorthIt! mengubah angka-angka itu menjadi jawaban yang jelas.</p></div>
+            <div class="card"><h3 data-i18n="about.obj.t">Sasaran</h3>
+              <ul class="ticks"><li data-i18n="about.obj.1">Membandingkan produk berdasarkan nilai ekonomi sebenarnya</li><li data-i18n="about.obj.2">Menghitung harga efektif setelah diskon dan promo</li><li data-i18n="about.obj.3">Menilai opsi terhadap anggaran yang tersedia</li><li data-i18n="about.obj.4">Mengurangi waktu untuk perhitungan manual</li></ul></div>
+            <div class="card"><h3 data-i18n="about.ben.t">Manfaat bagi konsumen</h3>
+              <ul class="ticks"><li data-i18n="about.ben.1">Tahu persis berapa yang Anda hemat</li><li data-i18n="about.ben.2">Hindari membayar lebih per gram atau per item</li><li data-i18n="about.ben.3">Tetap dalam anggaran dengan percaya diri</li><li data-i18n="about.ben.4">Tanpa akun, tanpa instalasi, langsung di browser</li></ul></div>
+          </div>
+          <p class="note" data-i18n="about.note">Hasil bergantung pada harga dan detail promo yang Anda masukkan. WorthIt! tidak mengumpulkan data toko.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ANALYSIS PAGES: five panels are built by script.js; only the active one is visible -->
+    <div id="analysisBody" hidden></div>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <p class="footer__brand">WorthIt!</p>
+        <p class="footer__tag" data-i18n="brand.tag">Kenali Nilainya. Pilih dengan Bijak.</p>
+      </div>
+      <p class="footer__desc" data-i18n="footer.desc">Sistem analisis perbandingan harga produk dan efisiensi pembelian berbasis web. Proyek MVP akademik Kelompok 3.</p>
+    </div>
+  </footer>
+
+  <script src="script.js?v=2.2"></script>
+  <script>
+    /* Failure notice: if the app did not start (a file is missing or an old cached copy is used),
+       say so on screen instead of leaving dead buttons. */
+    (function () {
+      function show(msg) {
+        if (document.getElementById('loadError')) return;
+        var d = document.createElement('div');
+        d.id = 'loadError'; d.setAttribute('role', 'alert');
+        d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:999;background:#C53030;color:#fff;padding:12px 16px;font:500 14px/1.4 system-ui,sans-serif';
+        d.textContent = msg;
+        document.body.appendChild(d);
+      }
+      window.addEventListener('error', function (e) { if (!window.WorthItReady) show('Aplikasi gagal dimuat / App failed to load: ' + (e.message || 'error') + ' — muat ulang halaman (hard refresh) dan pastikan semua file ter-upload / reload the page and make sure every file is uploaded.'); });
+      window.addEventListener('load', function () { setTimeout(function () { if (!window.WorthItReady) show('Aplikasi belum berjalan / App did not start. Pastikan script.js, style.css dan index.html dari ZIP yang sama ter-upload, lalu muat ulang (hard refresh).'); }, 800); });
+    })();
+  </script>
+</body>
+</html>
